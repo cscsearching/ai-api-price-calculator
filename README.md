@@ -1,49 +1,73 @@
-# AI API Price Calculator
+# AI 中转站测评指南与 API 价格计算器
 
-English · [简体中文](README.zh-CN.md)
+[![Get Cheap AI 中转站测评，按模型查看可用率、首字延迟和 API 价格](assets/ai-api-relay-benchmark.png)](https://getcheapai.dev/)
 
-Which API quote costs less for your workload? Compare two sets of input, cache-read and output prices. Open the calculator offline in your browser. No sign-up, API key or installation required.
+<p align="center">
+  <strong><a href="https://getcheapai.dev/">查看中转站实测榜单 ↗</a></strong>　·　
+  <strong><a href="https://getcheapai.dev/prices/">按模型对比 API 价格 ↗</a></strong>　·　
+  <a href="https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip">下载离线计算器 ↓</a>　·　
+  <a href="README.en.md">English</a>
+</p>
 
-[![Example for 30,000 calls. Quote A costs $420, quote B costs $352.50. Find rates on Get Cheap AI.](assets/comparison.svg)](https://getcheapai.dev/)
+**同一个模型，哪家 API 中转站更适合你？** 做 GPT、Claude 或 Gemini 的中转测评时，先在 [Get Cheap AI](https://getcheapai.dev/) 选定模型，找出两条符合要求的线路，再把各自的报价和你的 Token 用量填进计算器。
 
-**[Download the calculator](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip)** · **[Compare provider rates on Get Cheap AI](https://getcheapai.dev/)**
+> 同样两份报价，每月调用 3 万次。没有缓存命中时，A 省 **45 美元**。命中四分之三的输入后，B 反而省 **22.50 美元**。下面可以复算这笔账。
 
-## Try your own numbers
+## 选 AI 中转站，先看哪几项实测数据？
 
-1. Extract the ZIP and open [index.html](index.html) in a modern browser. Keep the files together.
-2. Enter the average input and output tokens per request. Count cached tokens **inside** the input total. If nothing is cached, enter `0` for cached input.
-3. Set the number of requests per day and choose a period from 1 to 365 days.
-4. Enter both quotes in USD per million tokens. Check the breakdown or download the comparison as a CSV.
+| 你的用途 | 优先看什么 | 怎么比较 |
+| --- | --- | --- |
+| 对话、翻译 | 首字延迟 | 固定模型和输入长度，比较从发出请求到看到第一个字要等多久。 |
+| 编程助手、长上下文 | 缓存读取价、输出单价 | 从用量记录里分开取总输入、缓存命中和输出。确认对应分组是否给缓存折扣。 |
+| 批量提取、定时任务 | 可用率、样本数 | 对齐观测时段和分组，记录失败重试的实际扣费，再按验收通过的任务数分摊。 |
+| 更换线路 | 探针一致率、实际任务表现 | 用同一批样题复测。单次回答不同，无法据此断定服务商换了模型。 |
 
-Looking for numbers to enter? [Get Cheap AI](https://getcheapai.dev/en/) lists model prices alongside measured availability and latency. Compare quotes for the same model and check the provider's cache terms. The calculator uses only the rates you type.
+实际选站时，先对齐**模型版本、计费分组、币种**。两条线路即使来自同一家中转站，也可能有不同的报价和实测结果。可以直接用这份 [中转测评记录表](README.zh-CN.md) 记下样本和费用。
 
-## When a higher input price costs less
+## 中转站价格对比，缓存命中多少才值得换？
 
-Take 1,000 requests per day for 30 days. Each request includes 4,000 input tokens, of which 3,000 are cache hits, and produces 1,000 output tokens. These are **illustrative rates**, independent of any provider.
+设每天调用 1,000 次，连续 30 天，每次输入 4,000 个 Token，输出 250 个。两家都按美元计费，下表是每百万 Token 的**演示单价**。
 
-| Token type | Tokens in 30 days | A per 1M | B per 1M | A cost | B cost |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Uncached input | 30M | $2.50 | $3.00 | $75.00 | $90.00 |
-| Cache read | 90M | $0.50 | $0.25 | $45.00 | $22.50 |
-| Output | 30M | $10.00 | $8.00 | $300.00 | $240.00 |
-| **Total** | | | | **$420.00** | **$352.50** |
+| 报价 | 未缓存输入 | 缓存读取 | 输出 |
+| --- | ---: | ---: | ---: |
+| A | $2.50 | $0.50 | $10.00 |
+| B | $3.00 | $0.25 | $8.00 |
 
-Quote B costs $15 more for uncached input. Its lower cache-read and output rates save $82.50, bringing the total down **$67.50 (16.1%)**. Try changing cached input and output to zero to see when A wins.
+只改变每次输入中命中缓存的 Token 数，其他条件保持一致。
 
-## How costs are calculated
+![两组中转站报价的月费曲线在缓存命中 50% 时相交，此时两家均为 255 美元](assets/cache-break-even.svg)
 
-```text
-uncached input = total input − cached input
-per request    = (uncached input × input rate
-                + cached input × cache-read rate
-                + output × output rate) / 1,000,000
-period total   = per request × requests per day × days
-```
+| 每次命中 | 占输入比例 | A 月费 | B 月费 | 哪家更省 |
+| ---: | ---: | ---: | ---: | --- |
+| 0 | 0% | $375.00 | $420.00 | A 省 $45.00 |
+| 2,000 | 50% | $255.00 | $255.00 | 两家相同 |
+| 3,000 | 75% | $195.00 | $172.50 | B 省 $22.50 |
 
-Rates accept up to six decimal places. The comparison uses integer arithmetic before display rounding. CSV exports preserve the full precision. Estimates assume flat prices and exclude cache writes, tiered rates, fixed fees and taxes.
+**50% 只适用于上面的用量和报价。** 如果把每次输出改成 1,000 个 Token，保持 3,000 个输入命中缓存，A 的月费变为 $420，B 为 $352.50。这正是计算器打开时的默认示例。
 
-All calculations run locally. The calculator never sends your inputs to a provider. Links to external sites open only when you select them.
+## 用自己的 API 用量算一遍
 
-## Development
+1. [下载 ZIP](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip)，解压后用浏览器打开 [index.html](index.html)。无需安装依赖或填写 API 密钥。
+2. 从服务商的用量记录中取每次请求的平均值。**输入总量包含缓存命中量**。例如输入 4,000、命中 3,000，普通输入只计 1,000。
+3. 填入每天请求数和天数，再填两份美元报价。若缓存命中仍按输入原价计费，将缓存读取单价填成输入单价。
+4. 查看单次、每天和整个周期的费用，或下载 CSV。用量和报价只在本机计算。
 
-Edit [pricing.js](pricing.js) for the arithmetic, [app.js](app.js) for the interface and [style.css](style.css) for layout. To run the arithmetic and CSV tests with Node.js 20 or later, use `node --test pricing.test.cjs`.
+计算器使用手动填写的固定单价，不会向中转站发起探测。缓存写入费、阶梯价、固定费用和税费需另算。
+
+## 中转测评常见问题
+
+**同一款模型，为什么输入单价低的线路反而更贵？**
+
+输出和缓存读取可以分别计费。先在 [API 价格对比页](https://getcheapai.dev/prices/) 核对同一币种下的输入、输出单价，再查服务商的缓存规则。未提供缓存价时，别把未知价格填成免费。
+
+**两条线路可用率差不多，怎么把重试成本算进去？**
+
+用同一批任务，分别记录所有尝试的实际扣费和最终通过验收的任务数。总扣费除以通过数，就是每个可用结果的平均开销。[查看重试成本算例](https://getcheapai.dev/guides/coding-relay-discount-retries/)
+
+**一个探针结果能证明模型身份吗？**
+
+同一模型的回答也可能波动。先在已知线路上重复测试，看看判断方法本身会误判多少次，再对照候选线路。[查看模型切换排查指南](https://getcheapai.dev/guides/check-api-model-switch/)
+
+---
+
+[计算逻辑](pricing.js) · [界面交互](app.js) · [样式](style.css) · [测试算例](pricing.test.cjs) · [English](README.en.md)

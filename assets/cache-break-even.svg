@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="504" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">中转站 A 和 B 的 30 天费用对比</title>
+  <desc id="desc">每次输入 4000 个 Token，输出 250 个。输入缓存命中比例从 0% 上升到 100%，A 从 375 美元降至 135 美元，B 从 420 美元降至 90 美元。两条线在 50% 和 255 美元处相交。</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2="1">
+      <stop stop-color="#091a3c"/>
+      <stop offset="1" stop-color="#10355b"/>
+    </linearGradient>
+    <linearGradient id="a">
+      <stop stop-color="#54f3cd" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#54f3cd" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="b">
+      <stop stop-color="#ffb763" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#ffb763" stop-opacity=".3"/>
+    </linearGradient>
+    <style>
+      text{font-family:system-ui,"PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",sans-serif;font-variant-numeric:tabular-nums}
+      .axis{fill:#c9dcf8;font-size:22px}
+      .price{font-size:25px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1200" height="504" rx="24" fill="url(#night)"/>
+  <text x="42" y="54" fill="white" font-size="30" font-weight="700">30 天费用随缓存命中比例的变化</text>
+  <g class="axis">
+    <path d="M790 44h42" stroke="#54f3cd" stroke-width="6" stroke-linecap="round"/>
+    <text x="846" y="52">中转站 A</text>
+    <path d="M990 44h42" stroke="#ffb763" stroke-width="6" stroke-linecap="round"/>
+    <text x="1046" y="52">中转站 B</text>
+  </g>
+  <g fill="none" stroke="#335278" stroke-width="1.5">
+    <path d="M158 90v325m221-325v325m442-325v325m221-325v325"/>
+    <path d="M158 116h884M158 206h884M158 296h884M158 386h884"/>
+    <path d="M158 415h884" stroke="#6984a7"/>
+    <path d="M600 172v243" stroke="#b4d0f9" stroke-dasharray="5 7"/>
+  </g>
+  <path d="M158 98L600 246.5 158 138.5Z" fill="url(#a)"/>
+  <path d="M1042 354.5L600 246.5 1042 395Z" fill="url(#b)"/>
+  <g stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M158 138.5L1042 354.5" stroke="#54f3cd"/>
+    <path d="M158 98L1042 395" stroke="#ffb763"/>
+  </g>
+  <g fill="#54f3cd" class="price">
+    <circle cx="158" cy="138.5" r="7"/><circle cx="1042" cy="354.5" r="7"/>
+    <text x="137" y="147" text-anchor="end">$375</text>
+    <text x="1061" y="363">$135</text>
+  </g>
+  <g fill="#ffb763" class="price">
+    <circle cx="158" cy="98" r="7"/><circle cx="1042" cy="395" r="7"/>
+    <text x="137" y="106" text-anchor="end">$420</text>
+    <text x="1061" y="404">$90</text>
+  </g>
+  <g text-anchor="middle">
+    <rect x="489" y="115" width="222" height="57" rx="12" fill="#f0f6ff"/>
+    <text x="600" y="152" class="price" fill="#132e54">两家同价 $255</text>
+    <circle cx="600" cy="246.5" r="10" stroke="#fff" stroke-width="5" fill="#102a4d"/>
+    <text x="336" y="305" fill="#54f3cd" font-size="26" font-weight="650">A 更省</text>
+    <text x="864" y="174" fill="#ffb763" font-size="26" font-weight="650">B 更省</text>
+    <g class="axis">
+      <text x="158" y="449">0%</text>
+      <text x="379" y="449">25%</text>
+      <text x="600" y="449" fill="white" font-weight="700">50%</text>
+      <text x="821" y="449">75%</text>
+      <text x="1042" y="449">100%</text>
+      <text x="600" y="486">缓存命中量 ÷ 输入总量</text>
+    </g>
+  </g>
+</svg>
