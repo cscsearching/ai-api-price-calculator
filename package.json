@@ -1,0 +1,8 @@
+{
+  "name": "ai-api-price-calculator",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test pricing.test.cjs"
+  }
+}

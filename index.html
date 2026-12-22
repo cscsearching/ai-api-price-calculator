@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>AI API Price Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pricing.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#234fe7"/>
+        <path d="M9 30V19h5v11zm8 0V10h5v20zm8 0V15h5v15z" fill="#fff"/>
+        <path d="M25 9h5v4h-5z" fill="#a6f5bd"/>
+      </svg>
+      <h1 data-zh="AI API 费用计算器">AI API Price Calculator</h1>
+    </div>
+    <button id="language" type="button" lang="zh-CN">中文</button>
+  </header>
+
+  <main>
+    <noscript>Enable JavaScript to calculate costs. 请启用 JavaScript 以计算费用。</noscript>
+    <form id="inputs" novalidate autocomplete="off">
+      <section class="panel">
+        <div class="heading">
+          <h2 data-zh="用量">Usage</h2>
+          <button type="reset" class="link" data-zh="恢复示例">Reset example</button>
+        </div>
+        <p data-zh="每次请求的平均用量。输入总量包含缓存命中的部分。">Average per request. Input includes tokens read from cache.</p>
+        <div class="tokens">
+          <label><span data-zh="输入总量">Input tokens</span><input name="input" inputmode="numeric" value="4000"></label>
+          <label><span data-zh="其中缓存命中">Cached input</span><input name="cached" inputmode="numeric" value="3000"></label>
+          <label><span data-zh="输出量">Output tokens</span><input name="output" inputmode="numeric" value="1000"></label>
+        </div>
+        <div class="volume">
+          <label><span data-zh="每天请求次数">Requests per day</span><input name="requests" inputmode="numeric" value="1000"></label>
+          <label><span data-zh="天数（1 至 365）">Days (1–365)</span><input name="days" inputmode="numeric" value="30"></label>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="heading">
+          <h2 data-zh="两组报价">Compare rates</h2>
+          <span class="unit" data-zh="美元 / 百万 Token">USD / 1M tokens</span>
+        </div>
+        <p data-zh="示例单价可替换为实际报价。没有缓存命中时，将命中量填为 0。">Replace the example prices with your quotes. No cache hits? Set cached input to 0.</p>
+        <table class="rates">
+          <thead>
+            <tr><td></td><th id="qa" scope="col" data-zh="报价 A">Quote A</th><th id="qb" scope="col" data-zh="报价 B">Quote B</th></tr>
+          </thead>
+          <tbody>
+            <tr><th id="ri" scope="row" data-zh="未缓存输入">Uncached input</th>
+              <td><input aria-labelledby="qa ri" name="a_input" inputmode="decimal" value="2.50"></td>
+              <td><input aria-labelledby="qb ri" name="b_input" inputmode="decimal" value="3.00"></td></tr>
+            <tr><th id="rc" scope="row" data-zh="缓存读取">Cache read</th>
+              <td><input aria-labelledby="qa rc" name="a_cached" inputmode="decimal" value="0.50"></td>
+              <td><input aria-labelledby="qb rc" name="b_cached" inputmode="decimal" value="0.25"></td></tr>
+            <tr><th id="ro" scope="row" data-zh="输出">Output</th>
+              <td><input aria-labelledby="qa ro" name="a_output" inputmode="decimal" value="10.00"></td>
+              <td><input aria-labelledby="qb ro" name="b_output" inputmode="decimal" value="8.00"></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <p id="error" role="alert" hidden></p>
+    </form>
+
+    <div class="report">
+      <section class="summary">
+        <div class="heading">
+          <h2 id="period" data-zh="预估费用">Estimated cost</h2>
+          <span class="currency">USD</span>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <strong id="estimate">—</strong>
+          <div id="saving"></div>
+        </div>
+        <div class="chart" aria-hidden="true">
+          <div class="bar-row"><span>A</span><div class="track" id="bar-a"><i></i><i></i><i></i></div></div>
+          <div class="bar-row"><span>B</span><div class="track" id="bar-b"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span data-zh="未缓存输入">Uncached</span>
+          <span data-zh="缓存读取">Cache read</span>
+          <span data-zh="输出">Output</span>
+        </div>
+      </section>
+      <section class="panel details">
+        <div class="heading">
+          <h2 data-zh="费用明细">Cost breakdown</h2>
+          <button type="button" id="export" class="link" data-zh="下载 CSV" disabled>Download CSV</button>
+        </div>
+        <table class="totals">
+          <thead><tr><td id="calls"></td><th scope="col" data-zh="报价 A">Quote A</th><th scope="col" data-zh="报价 B">Quote B</th></tr></thead>
+          <tbody>
+            <tr data-cost="perCall"><th scope="row" data-zh="每次请求">Per request</th><td></td><td></td></tr>
+            <tr data-cost="perDay"><th scope="row" data-zh="每天">Per day</th><td></td><td></td></tr>
+          </tbody>
+          <tbody class="parts">
+            <tr data-cost="input"><th scope="row" data-zh="未缓存输入">Uncached input</th><td></td><td></td></tr>
+            <tr data-cost="cached"><th scope="row" data-zh="缓存读取">Cache read</th><td></td><td></td></tr>
+            <tr data-cost="output"><th scope="row" data-zh="输出">Output</th><td></td><td></td></tr>
+          </tbody>
+          <tfoot><tr data-cost="total"><th scope="row" data-zh="期间合计">Period total</th><td></td><td></td></tr></tfoot>
+        </table>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p data-zh="用量和报价仅在本机计算。估算按固定单价，未计入缓存写入费、阶梯价、固定费和税费。">Your numbers stay on this device. Flat rates only. Cache writes, tiered pricing, fixed fees and taxes are excluded.</p>
+    <a href="https://getcheapai.dev/" target="_blank" rel="noopener noreferrer"><span data-zh="去 Get Cheap AI 查看报价">Find rates on Get Cheap AI</span> ↗</a>
+  </footer>
+</body>
+</html>

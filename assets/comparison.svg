@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 332" width="1200" height="332" role="img" aria-labelledby="heading desc">
+  <title id="heading">AI API Price Calculator · USD example</title>
+  <desc id="desc">30,000 requests at two example rates. Quote A is $420, quote B is $352.50. The difference is $67.50 over 30 days.</desc>
+  <rect width="1200" height="332" rx="22" fill="#10244b"/>
+  <g fill="none" stroke="#223860" stroke-width="1.5">
+    <path d="M545 44v244M652 76v151m118-151v151m118-151v151m118-151v151m118-151v151"/>
+  </g>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" fill="#fff">
+    <g transform="translate(50 44)">
+      <rect width="38" height="38" rx="10" fill="#385ff2"/>
+      <path d="M8 29V18h5v11zm8 0V9h5v20zm8 0V14h5v15z" fill="#fff"/>
+      <path d="M24 8h5v4h-5z" fill="#a6f5bd"/>
+      <text x="54" y="27" font-weight="600" font-size="23">AI API Price Calculator</text>
+    </g>
+    <text x="48" y="176" font-size="77" font-weight="700" letter-spacing="-3">$67.50</text>
+    <text x="338" y="172" font-size="26" fill="#a6f5bd" font-weight="600">16.1% less</text>
+    <text x="51" y="222" fill="#dce6ff" font-size="23">30,000 calls over 30 days</text>
+    <text x="51" y="282" fill="#97b7ff" font-size="20" font-weight="600">Find rates on getcheapai.dev</text>
+    <path d="M341 282l14-14m-13 0h13v13" stroke="#97b7ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <text x="600" y="57" fill="#acbfe7" font-size="17" font-weight="600" letter-spacing="2">EXAMPLE QUOTES · USD</text>
+    <g font-size="23" font-weight="600">
+      <text x="602" y="127">A</text><text x="602" y="211">B</text>
+      <text x="1124" y="101" text-anchor="end">$420.00</text>
+      <text x="1048" y="185" text-anchor="end" fill="#a6f5bd">$352.50</text>
+    </g>
+    <g fill="#97b7ff">
+      <rect x="652" y="111" width="84" height="21" rx="3"/>
+      <rect x="652" y="195" width="101" height="21" rx="3"/>
+      <circle cx="609" cy="274" r="7"/>
+    </g>
+    <g fill="#a6f5bd">
+      <rect x="736" y="111" width="51" height="21" rx="3"/>
+      <rect x="753" y="195" width="25" height="21" rx="3"/>
+      <circle cx="798" cy="274" r="7"/>
+    </g>
+    <g fill="#ffb781">
+      <rect x="787" y="111" width="337" height="21" rx="3"/>
+      <rect x="778" y="195" width="270" height="21" rx="3"/>
+      <circle cx="983" cy="274" r="7"/>
+    </g>
+    <g font-size="19" fill="#e5edff">
+      <text x="627" y="281">Uncached</text>
+      <text x="816" y="281">Cache read</text>
+      <text x="1001" y="281">Output</text>
+    </g>
+  </g>
+</svg>

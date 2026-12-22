@@ -1,0 +1,97 @@
+:root {
+  --ink: #152039;
+  --muted: #52617b;
+  --line: #dae1ed;
+  --blue: #204bd4;
+  --input: #97b7ff;
+  --cached: #a6f5bd;
+  --output: #ffb781;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, "PingFang SC", sans-serif;
+  color: var(--ink);
+  background: #f2f5fb;
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body { width: min(1060px, 94%); margin: auto; padding: 30px 0 }
+h1,h2,p { margin: 0 }
+header, .brand, .heading, footer, .legend { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+header { margin-bottom: 24px }
+.brand svg { flex: none }
+h1 { font-size: clamp(18px, 2.4vw, 24px); line-height: 1.17; letter-spacing: -.035em }
+h2 { font-size: 18px; letter-spacing: -.02em }
+p, .unit { color: var(--muted); font-size: 14px; line-height: 1.5 }
+button, a { cursor: pointer; font: inherit; font-size: 14px; font-weight: 650; color: var(--blue) }
+button { background: white; border: 1px solid var(--line); padding: 7px 14px; border-radius: 9px }
+button.link { padding: 5px 0; background: none; border: 0 }
+button:hover:enabled, a:hover { text-decoration: underline; text-underline-offset: 3px }
+button:disabled { color: var(--muted); cursor: default }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #aec4ff; outline-offset: 2px }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start }
+form,.report { display: grid; gap: 16px; min-width: 0 }
+.panel,.summary { min-width: 0; padding: 24px; border-radius: 18px; box-shadow: 0 5px 14px #263a6606 }
+.panel { background: #fff; border: 1px solid var(--line) }
+.heading + p { margin-top: 6px }
+.tokens,.volume { display: grid; gap: 12px; margin-top: 17px; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.volume { grid-template-columns: repeat(2,minmax(0,1fr)) }
+label { display: flex; flex-direction: column; justify-content: space-between; gap: 7px }
+label, th, td { font-size: 14px; font-weight: 550 }
+input {
+  width: 100%; min-width: 0; background: #f8faff; border: 1px solid #cbd5e6;
+  border-radius: 9px; padding: 9px 11px; height: 43px; color: var(--ink); font: inherit; font-size: 16px;
+}
+input:focus { background: white; border-color: var(--blue) }
+input[aria-invalid] { border-color: #c92824; background: #fff6f5 }
+#error { color: #ac201e; font-weight: 600 }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 13px }
+th,td { padding: 6px 0; text-align: right; overflow-wrap: anywhere }
+th:first-child, td:first-child { text-align: left; width: 34% }
+thead { color: var(--muted) }
+thead th { font-weight: 700 }
+.rates thead th { text-align: center }
+.rates td,.rates thead th { padding: 6px 0 6px 12px }
+.rates td:first-child { padding: 0 }
+.rates input { text-align: right }
+.summary { background: #10244b; color: white; padding: 26px }
+.summary h2 { font-weight: 550; font-size: 16px; color: #e0e7fc }
+.currency { border: 1px solid #ffffff4a; padding: 3px 9px; font-size: 12px; letter-spacing: .1em; border-radius: 6px }
+#estimate { display: block; line-height: 1.12; font-size: clamp(36px,5vw,56px); margin: 12px 0 8px; letter-spacing: -.05em; overflow-wrap: anywhere }
+#saving { color: var(--cached); font-weight: 550 }
+.chart { margin: 24px 0 16px }
+.bar-row { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; margin: 10px 0 }
+.bar-row span { flex-basis: 12px }
+.track { flex: 1; display: flex; align-items: stretch; height: 14px; border-radius: 4px; background: #ffffff16; overflow: hidden }
+.track i { display: block }
+.track i:nth-child(1),.legend span:nth-child(1)::before { background: var(--input) }
+.track i:nth-child(2),.legend span:nth-child(2)::before { background: var(--cached) }
+.track i:nth-child(3),.legend span:nth-child(3)::before { background: var(--output) }
+.legend { flex-wrap: wrap; justify-content: flex-start; gap: 7px 20px; font-size: 13px }
+.legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px }
+.totals td { font-weight: 600 }
+.totals thead td { font-size: 12px; font-weight: 500 }
+.totals tbody th { color: var(--muted); font-weight: 450 }
+.parts tr:first-child > *, tfoot tr > * { border-top: 1px solid var(--line); padding-top: 12px }
+.totals tbody tr:last-child > * { padding-bottom: 12px }
+.totals tfoot > tr > * { color: var(--blue); font-weight: 700; font-size: 16px; padding-bottom: 0 }
+footer { margin-top: 20px; gap: 24px }
+footer p { font-size: 13px; max-width: 660px }
+footer a { flex: none; text-decoration: none }
+@media (max-width: 860px) {
+  body { width: min(94%,580px); padding: 20px 0 }
+  main { grid-template-columns: minmax(0,1fr); gap: 16px }
+  footer { flex-direction: column-reverse; align-items: flex-start; gap: 12px }
+}
+@media (max-width: 500px) {
+  header { margin-bottom: 18px }
+  .brand { gap: 8px }
+  .panel,.summary { padding: 17px; border-radius: 14px }
+  .tokens,.volume { gap: 7px }
+  .rates td,.rates thead th { padding-left: 7px }
+  .legend { gap: 6px 12px }
+  input { padding: 8px }
+  label, th, td, .unit, .legend, button { font-size: 13px }
+  .totals tfoot > tr > * { font-size: 14px }
+  .heading { flex-wrap: wrap; gap: 4px 10px }
+  .tokens span { overflow-wrap: anywhere }
+}
