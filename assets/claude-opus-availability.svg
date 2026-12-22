@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 468" width="1180" height="468" role="img" aria-labelledby="heading summary">
+  <title id="heading">Claude Opus 5.5 · 两家 API 中转站的七日可用率</title>
+  <desc id="summary">2026 年 12 月 16 日至 22 日，灵渠AI网关的可用率从 94.29% 变为 89.36%，OpenLux 从 75.68% 变为 100%。每个点来自对应日期的独立 24 小时窗口，采样数和窗口见下表。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#091a3c"/>
+      <stop offset="1" stop-color="#10355b"/>
+    </linearGradient>
+    <style>
+      text{font-family:system-ui,"PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",sans-serif;font-variant-numeric:tabular-nums}
+      .axis{fill:#c9dcf8;font-size:21px}
+      .value{font-weight:700;font-size:24px}
+    </style>
+  </defs>
+  <rect width="1180" height="468" rx="24" fill="url(#bg)"/>
+  <text x="38" y="56" fill="#fff" font-size="30" font-weight="700">Claude Opus 5.5 · 七日可用率</text>
+  <g font-size="22" fill="#eaf4ff">
+    <circle cx="754" cy="49" r="7" fill="#ffb763"/>
+    <text x="774" y="56">灵渠AI网关</text>
+    <rect x="975" y="42" width="14" height="14" rx="2" fill="#54f3cd"/>
+    <text x="1002" y="56">OpenLux</text>
+  </g>
+  <g class="axis" text-anchor="end">
+    <path d="M122 122H966" stroke="#345578"/><text x="98" y="129">100%</text>
+    <path d="M122 168H966" stroke="#345578"/><text x="98" y="175">95%</text>
+    <path d="M122 214H966" stroke="#345578"/><text x="98" y="221">90%</text>
+    <path d="M122 260H966" stroke="#345578"/><text x="98" y="267">85%</text>
+    <path d="M122 306H966" stroke="#345578"/><text x="98" y="313">80%</text>
+    <path d="M122 352H966" stroke="#345578"/><text x="98" y="359">75%</text>
+  </g>
+  <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="140,174.53 274,187.69 408,186.22 542,237 676,298.18 810,237 944,219.89" stroke="#ffb763" stroke-dasharray="10 8"/>
+    <polyline points="140,345.74 274,231.48 408,144.45 542,160.36 676,122 810,122 944,122" stroke="#54f3cd"/>
+  </g>
+  <g fill="#ffb763" stroke="#10284a" stroke-width="2">
+    <circle cx="140" cy="174.53" r="6.5"><title>2026-12-16 灵渠AI网关 94.29% · 35 个样本</title></circle>
+    <circle cx="274" cy="187.69" r="6.5"><title>2026-12-17 灵渠AI网关 92.86% · 42 个样本</title></circle>
+    <circle cx="408" cy="186.22" r="6.5"><title>2026-12-18 灵渠AI网关 93.02% · 43 个样本</title></circle>
+    <circle cx="542" cy="237" r="6.5"><title>2026-12-19 灵渠AI网关 87.50% · 48 个样本</title></circle>
+    <circle cx="676" cy="298.18" r="6.5"><title>2026-12-20 灵渠AI网关 80.85% · 47 个样本</title></circle>
+    <circle cx="810" cy="237" r="6.5"><title>2026-12-21 灵渠AI网关 87.50% · 48 个样本</title></circle>
+    <circle cx="944" cy="219.89" r="6.5"><title>2026-12-22 灵渠AI网关 89.36% · 47 个样本</title></circle>
+  </g>
+  <g fill="#54f3cd" stroke="#10284a" stroke-width="2">
+    <rect x="134" y="339.74" width="12" height="12" rx="2"><title>2026-12-16 OpenLux 75.68% · 37 个样本</title></rect>
+    <rect x="268" y="225.48" width="12" height="12" rx="2"><title>2026-12-17 OpenLux 88.10% · 42 个样本</title></rect>
+    <rect x="402" y="138.45" width="12" height="12" rx="2"><title>2026-12-18 OpenLux 97.56% · 41 个样本</title></rect>
+    <rect x="536" y="154.36" width="12" height="12" rx="2"><title>2026-12-19 OpenLux 95.83% · 48 个样本</title></rect>
+    <rect x="670" y="116" width="12" height="12" rx="2"><title>2026-12-20 OpenLux 100% · 48 个样本</title></rect>
+    <rect x="804" y="116" width="12" height="12" rx="2"><title>2026-12-21 OpenLux 100% · 48 个样本</title></rect>
+    <rect x="938" y="116" width="12" height="12" rx="2"><title>2026-12-22 OpenLux 100% · 48 个样本</title></rect>
+  </g>
+  <g class="value">
+    <text x="140" y="150" fill="#ffcf9c">94.29%</text>
+    <text x="162" y="344" fill="#7bffe0">75.68%</text>
+    <text x="989" y="130" fill="#7bffe0">100%</text>
+    <text x="989" y="228" fill="#ffcf9c">89.36%</text>
+  </g>
+  <g text-anchor="middle" class="axis">
+    <text x="140" y="392">12/16</text>
+    <text x="274" y="392">12/17</text>
+    <text x="408" y="392">12/18</text>
+    <text x="542" y="392">12/19</text>
+    <text x="676" y="392">12/20</text>
+    <text x="810" y="392">12/21</text>
+    <text x="944" y="392">12/22</text>
+  </g>
+  <path d="M38 414H1142" stroke="#345578"/>
+  <text x="38" y="448" class="axis">Folkbench · 2026 年 12 月 · 每个点为 24 小时观测值</text>
+  <text x="1142" y="448" text-anchor="end" font-size="20" fill="#7bffe0">getcheapai.dev</text>
+</svg>
