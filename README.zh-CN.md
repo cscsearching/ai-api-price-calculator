@@ -1,6 +1,6 @@
 <a id="report-2026-12"></a>
 
-# 2026 年 12 月中转站报告 · Claude Opus 5.5
+# Claude Opus 5.5 中转站测评月报｜2026 年 12 月可用率与 API 价格对比
 
 [返回中转站推荐与评测](README.md) · [测评记录表](#worksheet) · [English](README.en.md)
 

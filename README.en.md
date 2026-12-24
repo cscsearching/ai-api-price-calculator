@@ -1,10 +1,12 @@
-# AI API relays · Recommendations and benchmarks
+# AI API relay benchmarks and pricing for Claude Code and Codex
 
 ## Before you choose a relay
 
-To try a new relay, start with a bug you’ve already fixed. Give Claude Code or Codex the code from before the fix and the test that reproduces the failure. Ask it to find the cause, edit the files and run the test again. Use code you can share and remove secrets and customer data first.
+For **Claude Code**, start with [23 daily snapshots of Claude Opus 5.5 availability](README.zh-CN.md#report-2026-12) (in Chinese). Two routes reported 100% availability on the same day. One had 48 samples and the other had 14.
 
-Run the same job on another relay from the same revision. If both patches pass the test, compare the time to completion, how often you had to intervene and the cost of the whole fix.
+For **Codex**, compare [GPT-6.3 Astra API prices by billing group](https://getcheapai.dev/en/#gpt-6-3-astra). In the code review example below, Modelflare and FluxLane differ by just ¥0.06 across 100 reviews. One extra retry could change which costs less.
+
+Once you have two candidates, give each the same bug you’ve already fixed. Start from the same revision, use code you can share and remove secrets and customer data. If both patches pass the tests, compare the time to completion, how often you had to intervene and the total cost.
 
 <a id="sponsors"></a>
 
@@ -31,12 +33,12 @@ Six things to check during a trial.
 
 1. **Reliability.** Run several long jobs during your busiest hours and count timeouts and dropped streams.
 2. **Speed.** For chat, time the first visible response. For coding, time the whole patch.
-3. **Models and tools.** Record the exact model version and billing group. Try tool calls and long prompts in the client you use every day.
+3. **Models and tools.** Record the exact model version and billing group. Test tool calls in your usual client. If quality drops, repeat the same tasks on a known route before [checking for a model switch](https://getcheapai.dev/en/guides/check-api-model-switch/).
 4. **Billing.** Match a request’s timestamp and token counts to the invoice. Check how many charges a timeout and retry generated.
 5. **Support.** Check who operates the service, how refunds work and where the provider posts incident updates. Start with enough credit for a small trial.
-6. **Caching.** Keep the code and instructions identical and append a short follow-up. Check both the number of cached tokens and the rate charged for reading them.
+6. **Prompt caching.** Keep the code and instructions identical and append a short follow-up. Check the cache hit rate and read charges. This [Claude Code cost comparison](https://getcheapai.dev/en/guides/cache-discount-accepted-cost/) shows when retries can erase a discount.
 
-[Get Cheap AI](https://getcheapai.dev/en/) lists measured availability, time to first token and pricing by model and billing group. [Compare rates online](https://getcheapai.dev/en/prices/) using the same workload for each route.
+[Get Cheap AI’s API relay rankings](https://getcheapai.dev/en/) show measured availability and time to first token by model and billing group. [Compare API prices per million tokens](https://getcheapai.dev/en/prices/) and estimate costs for your workload.
 
 [![Get Cheap AI · API relay availability, latency and prices](assets/ai-api-relay-benchmark.png)](https://getcheapai.dev/en/)
 
@@ -70,7 +72,7 @@ Claude Opus 5.5 on `Claude-Max｜满血旗舰` costs ¥4.80 / ¥24.00. This rout
 
 For classification or field extraction, try CheapAI with a small set of records you’ve already labeled. Check the cost per correct result and confirm the current multiplier before starting the full batch.
 
-DeepSeek V4.1 Flash on `国产模型-全网最低` lists ¥0.10 / ¥0.40. At 1,000 input and 100 output tokens per record, processing 10,000 records costs about **¥1.40** before cache discounts or retries.
+[DeepSeek V4.1 Flash](https://getcheapai.dev/en/#deepseek-v4-1-flash) on `国产模型-全网最低` lists ¥0.10 / ¥0.40. At 1,000 input and 100 output tokens per record, processing 10,000 records costs about **¥1.40** before cache discounts or retries.
 
 Claude Opus 5.5 on `claude-kiro-特惠` lists ¥0.80 / ¥4.00. All 14 samples on December 23 were successful. The preceding six snapshots had no measurements for this group. Try it during your scheduled batch window before committing to recurring jobs.
 
