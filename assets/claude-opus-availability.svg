@@ -1,71 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 468" width="1180" height="468" role="img" aria-labelledby="heading summary">
-  <title id="heading">Claude Opus 5.5 · 两家 API 中转站的七日可用率</title>
-  <desc id="summary">2026 年 12 月 16 日至 22 日，灵渠AI网关的可用率从 94.29% 变为 89.36%，OpenLux 从 75.68% 变为 100%。每个点来自对应日期的独立 24 小时窗口，采样数和窗口见下表。</desc>
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1">
-      <stop stop-color="#091a3c"/>
-      <stop offset="1" stop-color="#10355b"/>
-    </linearGradient>
-    <style>
-      text{font-family:system-ui,"PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",sans-serif;font-variant-numeric:tabular-nums}
-      .axis{fill:#c9dcf8;font-size:21px}
-      .value{font-weight:700;font-size:24px}
-    </style>
-  </defs>
-  <rect width="1180" height="468" rx="24" fill="url(#bg)"/>
-  <text x="38" y="56" fill="#fff" font-size="30" font-weight="700">Claude Opus 5.5 · 七日可用率</text>
-  <g font-size="22" fill="#eaf4ff">
-    <circle cx="754" cy="49" r="7" fill="#ffb763"/>
-    <text x="774" y="56">灵渠AI网关</text>
-    <rect x="975" y="42" width="14" height="14" rx="2" fill="#54f3cd"/>
-    <text x="1002" y="56">OpenLux</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 656" width="1200" height="656" role="img" aria-labelledby="heading summary">
+  <title id="heading">Claude Opus 5.5 · 2026 年 12 月 1 至 23 日各分组的 24 小时可用率</title>
+  <desc id="summary">Modelflare 的可用率在 97.00% 到 98.95% 之间，智流 FluxLane 为 93.75% 到 100%。CheapAI 有 17 期记录，在 89.13% 到 100% 之间，12 月 17 至 22 日该分组缺测。</desc>
+  <style>
+    text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+    .axis{font-size:20px;fill:#a5bdd8}
+    .label{font-size:22px;fill:#ccdef2}
+  </style>
+  <rect width="1200" height="656" rx="22" fill="#0e2341"/>
+  <text x="38" y="55" fill="white" font-size="32" font-weight="700">Claude Opus 5.5 · 24 小时可用率</text>
+  <text x="1154" y="54" text-anchor="end" class="label">Folkbench  /  2026.12.01 – 12.23</text>
+  <path d="M38 79H1162" stroke="#385675"/>
+  <g>
+    <text x="38" y="155" fill="#74e8cf" font-size="26" font-weight="700">Modelflare</text>
+    <text x="38" y="196" class="label">23 期有记录</text>
+    <g class="axis" text-anchor="end">
+      <path d="M306 112h836m-836 120h836" stroke="#345372"/>
+      <path d="M306 172h836" stroke="#345372" stroke-dasharray="5 6"/>
+      <text x="279" y="119">100%</text>
+      <text x="279" y="179">94%</text>
+      <text x="279" y="239">88%</text>
+    </g>
+    <path d="M306 132.3 L344 128.8 L382 139.6 L420 131 L458 138 L496 122.5 L534 131 L572 140.7 L610 137 L648 137.4 L686 138.3 L724 135.4 L762 125.2 L800 140.6 L838 129.6 L876 133.1 L914 137.5 L952 142 L990 123.7 L1028 133 L1066 137.4 L1104 137.4 L1142 137.9" fill="none" stroke="#74e8cf" stroke-width="3.5" stroke-linejoin="round"/>
+    <g fill="#74e8cf" stroke="#0e2341" stroke-width="1.5">
+      <circle cx="306" cy="132.3" r="5"><title>2026-12-01 · Modelflare · 97.97% · 197 次</title></circle>
+      <circle cx="344" cy="128.8" r="5"><title>2026-12-02 · Modelflare · 98.32% · 119 次</title></circle>
+      <circle cx="382" cy="139.6" r="5"><title>2026-12-03 · Modelflare · 97.24% · 145 次</title></circle>
+      <circle cx="420" cy="131" r="5"><title>2026-12-04 · Modelflare · 98.10% · 158 次</title></circle>
+      <circle cx="458" cy="138" r="5"><title>2026-12-05 · Modelflare · 97.40% · 192 次</title></circle>
+      <circle cx="496" cy="122.5" r="5"><title>2026-12-06 · Modelflare · 98.95% · 190 次</title></circle>
+      <circle cx="534" cy="131" r="5"><title>2026-12-07 · Modelflare · 98.10% · 158 次</title></circle>
+      <circle cx="572" cy="140.7" r="5"><title>2026-12-08 · Modelflare · 97.13% · 174 次</title></circle>
+      <circle cx="610" cy="137" r="5"><title>2026-12-09 · Modelflare · 97.50% · 200 次</title></circle>
+      <circle cx="648" cy="137.4" r="5"><title>2026-12-10 · Modelflare · 97.46% · 118 次</title></circle>
+      <circle cx="686" cy="138.3" r="5"><title>2026-12-11 · Modelflare · 97.37% · 190 次</title></circle>
+      <circle cx="724" cy="135.4" r="5"><title>2026-12-12 · Modelflare · 97.66% · 171 次</title></circle>
+      <circle cx="762" cy="125.2" r="5"><title>2026-12-13 · Modelflare · 98.68% · 152 次</title></circle>
+      <circle cx="800" cy="140.6" r="5"><title>2026-12-14 · Modelflare · 97.14% · 140 次</title></circle>
+      <circle cx="838" cy="129.6" r="5"><title>2026-12-15 · Modelflare · 98.24% · 170 次</title></circle>
+      <circle cx="876" cy="133.1" r="5"><title>2026-12-16 · Modelflare · 97.89% · 142 次</title></circle>
+      <circle cx="914" cy="137.5" r="5"><title>2026-12-17 · Modelflare · 97.45% · 157 次</title></circle>
+      <circle cx="952" cy="142" r="5"><title>2026-12-18 · Modelflare · 97.00% · 200 次</title></circle>
+      <circle cx="990" cy="123.7" r="5"><title>2026-12-19 · Modelflare · 98.83% · 171 次</title></circle>
+      <circle cx="1028" cy="133" r="5"><title>2026-12-20 · Modelflare · 97.90% · 143 次</title></circle>
+      <circle cx="1066" cy="137.4" r="5"><title>2026-12-21 · Modelflare · 97.46% · 197 次</title></circle>
+      <circle cx="1104" cy="137.4" r="5"><title>2026-12-22 · Modelflare · 97.46% · 118 次</title></circle>
+      <circle cx="1142" cy="137.9" r="5"><title>2026-12-23 · Modelflare · 97.41% · 193 次</title></circle>
+    </g>
   </g>
-  <g class="axis" text-anchor="end">
-    <path d="M122 122H966" stroke="#345578"/><text x="98" y="129">100%</text>
-    <path d="M122 168H966" stroke="#345578"/><text x="98" y="175">95%</text>
-    <path d="M122 214H966" stroke="#345578"/><text x="98" y="221">90%</text>
-    <path d="M122 260H966" stroke="#345578"/><text x="98" y="267">85%</text>
-    <path d="M122 306H966" stroke="#345578"/><text x="98" y="313">80%</text>
-    <path d="M122 352H966" stroke="#345578"/><text x="98" y="359">75%</text>
+  <g>
+    <text x="38" y="319" fill="#91baff" font-size="26" font-weight="700">智流 FluxLane</text>
+    <text x="38" y="360" class="label">23 期有记录</text>
+    <g class="axis" text-anchor="end">
+      <path d="M306 276h836m-836 120h836" stroke="#345372"/>
+      <path d="M306 336h836" stroke="#345372" stroke-dasharray="5 6"/>
+      <text x="279" y="283">100%</text>
+      <text x="279" y="343">94%</text>
+      <text x="279" y="403">88%</text>
+    </g>
+    <path d="M306 338.5 L344 276 L382 318.6 L420 318.6 L458 297.3 L496 276 L534 276 L572 276 L610 298.2 L648 298.2 L686 276 L724 276 L762 276 L800 276 L838 276 L876 276 L914 276 L952 276 L990 296.8 L1028 276 L1066 297.7 L1104 276 L1142 276" fill="none" stroke="#91baff" stroke-width="3.5" stroke-linejoin="round"/>
+    <g fill="#91baff" stroke="#0e2341" stroke-width="1.5">
+      <circle cx="306" cy="338.5" r="5"><title>2026-12-01 · 智流 FluxLane · 93.75% · 48 次</title></circle>
+      <circle cx="344" cy="276" r="5"><title>2026-12-02 · 智流 FluxLane · 100% · 31 次</title></circle>
+      <circle cx="382" cy="318.6" r="5"><title>2026-12-03 · 智流 FluxLane · 95.74% · 47 次</title></circle>
+      <circle cx="420" cy="318.6" r="5"><title>2026-12-04 · 智流 FluxLane · 95.74% · 47 次</title></circle>
+      <circle cx="458" cy="297.3" r="5"><title>2026-12-05 · 智流 FluxLane · 97.87% · 47 次</title></circle>
+      <circle cx="496" cy="276" r="5"><title>2026-12-06 · 智流 FluxLane · 100% · 48 次</title></circle>
+      <circle cx="534" cy="276" r="5"><title>2026-12-07 · 智流 FluxLane · 100% · 47 次</title></circle>
+      <circle cx="572" cy="276" r="5"><title>2026-12-08 · 智流 FluxLane · 100% · 46 次</title></circle>
+      <circle cx="610" cy="298.2" r="5"><title>2026-12-09 · 智流 FluxLane · 97.78% · 45 次</title></circle>
+      <circle cx="648" cy="298.2" r="5"><title>2026-12-10 · 智流 FluxLane · 97.78% · 45 次</title></circle>
+      <circle cx="686" cy="276" r="5"><title>2026-12-11 · 智流 FluxLane · 100% · 44 次</title></circle>
+      <circle cx="724" cy="276" r="5"><title>2026-12-12 · 智流 FluxLane · 100% · 47 次</title></circle>
+      <circle cx="762" cy="276" r="5"><title>2026-12-13 · 智流 FluxLane · 100% · 48 次</title></circle>
+      <circle cx="800" cy="276" r="5"><title>2026-12-14 · 智流 FluxLane · 100% · 47 次</title></circle>
+      <circle cx="838" cy="276" r="5"><title>2026-12-15 · 智流 FluxLane · 100% · 45 次</title></circle>
+      <circle cx="876" cy="276" r="5"><title>2026-12-16 · 智流 FluxLane · 100% · 36 次</title></circle>
+      <circle cx="914" cy="276" r="5"><title>2026-12-17 · 智流 FluxLane · 100% · 43 次</title></circle>
+      <circle cx="952" cy="276" r="5"><title>2026-12-18 · 智流 FluxLane · 100% · 42 次</title></circle>
+      <circle cx="990" cy="296.8" r="5"><title>2026-12-19 · 智流 FluxLane · 97.92% · 48 次</title></circle>
+      <circle cx="1028" cy="276" r="5"><title>2026-12-20 · 智流 FluxLane · 100% · 47 次</title></circle>
+      <circle cx="1066" cy="297.7" r="5"><title>2026-12-21 · 智流 FluxLane · 97.83% · 46 次</title></circle>
+      <circle cx="1104" cy="276" r="5"><title>2026-12-22 · 智流 FluxLane · 100% · 48 次</title></circle>
+      <circle cx="1142" cy="276" r="5"><title>2026-12-23 · 智流 FluxLane · 100% · 48 次</title></circle>
+    </g>
   </g>
-  <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="140,174.53 274,187.69 408,186.22 542,237 676,298.18 810,237 944,219.89" stroke="#ffb763" stroke-dasharray="10 8"/>
-    <polyline points="140,345.74 274,231.48 408,144.45 542,160.36 676,122 810,122 944,122" stroke="#54f3cd"/>
+  <g>
+    <text x="38" y="483" fill="#ffc17f" font-size="26" font-weight="700">CheapAI</text>
+    <text x="38" y="524" class="label">17 期有记录</text>
+    <g class="axis" text-anchor="end">
+      <path d="M306 440h836m-836 120h836" stroke="#345372"/>
+      <path d="M306 500h836" stroke="#345372" stroke-dasharray="5 6"/>
+      <text x="279" y="447">100%</text>
+      <text x="279" y="507">94%</text>
+      <text x="279" y="567">88%</text>
+    </g>
+    <rect x="897" y="436" width="224" height="128" rx="8" fill="#213752"/>
+    <text x="1009" y="508" class="label" text-anchor="middle">该分组无实测</text>
+    <path d="M306 440 L344 440 L382 440 L420 440 L458 482.6 L496 440 L534 440 L572 440 L610 462.2 L648 548.7 L686 462.7 L724 462.2 L762 481.7 L800 546.4 L838 462.2 L876 440 M1142 440" fill="none" stroke="#ffc17f" stroke-width="3.5" stroke-linejoin="round"/>
+    <g fill="#ffc17f" stroke="#0e2341" stroke-width="1.5">
+      <circle cx="306" cy="440" r="5"><title>2026-12-01 · CheapAI · 100% · 48 次</title></circle>
+      <circle cx="344" cy="440" r="5"><title>2026-12-02 · CheapAI · 100% · 31 次</title></circle>
+      <circle cx="382" cy="440" r="5"><title>2026-12-03 · CheapAI · 100% · 47 次</title></circle>
+      <circle cx="420" cy="440" r="5"><title>2026-12-04 · CheapAI · 100% · 48 次</title></circle>
+      <circle cx="458" cy="482.6" r="5"><title>2026-12-05 · CheapAI · 95.74% · 47 次</title></circle>
+      <circle cx="496" cy="440" r="5"><title>2026-12-06 · CheapAI · 100% · 48 次</title></circle>
+      <circle cx="534" cy="440" r="5"><title>2026-12-07 · CheapAI · 100% · 48 次</title></circle>
+      <circle cx="572" cy="440" r="5"><title>2026-12-08 · CheapAI · 100% · 47 次</title></circle>
+      <circle cx="610" cy="462.2" r="5"><title>2026-12-09 · CheapAI · 97.78% · 45 次</title></circle>
+      <circle cx="648" cy="548.7" r="5"><title>2026-12-10 · CheapAI · 89.13% · 46 次</title></circle>
+      <circle cx="686" cy="462.7" r="5"><title>2026-12-11 · CheapAI · 97.73% · 44 次</title></circle>
+      <circle cx="724" cy="462.2" r="5"><title>2026-12-12 · CheapAI · 97.78% · 45 次</title></circle>
+      <circle cx="762" cy="481.7" r="5"><title>2026-12-13 · CheapAI · 95.83% · 48 次</title></circle>
+      <circle cx="800" cy="546.4" r="5"><title>2026-12-14 · CheapAI · 89.36% · 47 次</title></circle>
+      <circle cx="838" cy="462.2" r="5"><title>2026-12-15 · CheapAI · 97.78% · 45 次</title></circle>
+      <circle cx="876" cy="440" r="5"><title>2026-12-16 · CheapAI · 100% · 31 次</title></circle>
+      <circle cx="1142" cy="440" r="5"><title>2026-12-23 · CheapAI · 100% · 14 次</title></circle>
+    </g>
   </g>
-  <g fill="#ffb763" stroke="#10284a" stroke-width="2">
-    <circle cx="140" cy="174.53" r="6.5"><title>2026-12-16 灵渠AI网关 94.29% · 35 个样本</title></circle>
-    <circle cx="274" cy="187.69" r="6.5"><title>2026-12-17 灵渠AI网关 92.86% · 42 个样本</title></circle>
-    <circle cx="408" cy="186.22" r="6.5"><title>2026-12-18 灵渠AI网关 93.02% · 43 个样本</title></circle>
-    <circle cx="542" cy="237" r="6.5"><title>2026-12-19 灵渠AI网关 87.50% · 48 个样本</title></circle>
-    <circle cx="676" cy="298.18" r="6.5"><title>2026-12-20 灵渠AI网关 80.85% · 47 个样本</title></circle>
-    <circle cx="810" cy="237" r="6.5"><title>2026-12-21 灵渠AI网关 87.50% · 48 个样本</title></circle>
-    <circle cx="944" cy="219.89" r="6.5"><title>2026-12-22 灵渠AI网关 89.36% · 47 个样本</title></circle>
+  <g text-anchor="middle" class="label">
+    <text x="306" y="616">12/01</text>
+    <text x="420" y="616">12/04</text>
+    <text x="534" y="616">12/07</text>
+    <text x="648" y="616">12/10</text>
+    <text x="762" y="616">12/13</text>
+    <text x="876" y="616">12/16</text>
+    <text x="990" y="616">12/19</text>
+    <text x="1142" y="616">12/23</text>
   </g>
-  <g fill="#54f3cd" stroke="#10284a" stroke-width="2">
-    <rect x="134" y="339.74" width="12" height="12" rx="2"><title>2026-12-16 OpenLux 75.68% · 37 个样本</title></rect>
-    <rect x="268" y="225.48" width="12" height="12" rx="2"><title>2026-12-17 OpenLux 88.10% · 42 个样本</title></rect>
-    <rect x="402" y="138.45" width="12" height="12" rx="2"><title>2026-12-18 OpenLux 97.56% · 41 个样本</title></rect>
-    <rect x="536" y="154.36" width="12" height="12" rx="2"><title>2026-12-19 OpenLux 95.83% · 48 个样本</title></rect>
-    <rect x="670" y="116" width="12" height="12" rx="2"><title>2026-12-20 OpenLux 100% · 48 个样本</title></rect>
-    <rect x="804" y="116" width="12" height="12" rx="2"><title>2026-12-21 OpenLux 100% · 48 个样本</title></rect>
-    <rect x="938" y="116" width="12" height="12" rx="2"><title>2026-12-22 OpenLux 100% · 48 个样本</title></rect>
-  </g>
-  <g class="value">
-    <text x="140" y="150" fill="#ffcf9c">94.29%</text>
-    <text x="162" y="344" fill="#7bffe0">75.68%</text>
-    <text x="989" y="130" fill="#7bffe0">100%</text>
-    <text x="989" y="228" fill="#ffcf9c">89.36%</text>
-  </g>
-  <g text-anchor="middle" class="axis">
-    <text x="140" y="392">12/16</text>
-    <text x="274" y="392">12/17</text>
-    <text x="408" y="392">12/18</text>
-    <text x="542" y="392">12/19</text>
-    <text x="676" y="392">12/20</text>
-    <text x="810" y="392">12/21</text>
-    <text x="944" y="392">12/22</text>
-  </g>
-  <path d="M38 414H1142" stroke="#345578"/>
-  <text x="38" y="448" class="axis">Folkbench · 2026 年 12 月 · 每个点为 24 小时观测值</text>
-  <text x="1142" y="448" text-anchor="end" font-size="20" fill="#7bffe0">getcheapai.dev</text>
+  <text x="38" y="616" class="label">归档日期</text>
 </svg>
