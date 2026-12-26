@@ -4,7 +4,7 @@
 
 [返回中转站推荐与评测](README.md) · [测评记录表](#worksheet) · [English](README.en.md)
 
-**统计截至 12 月 23 日。** 本期从三家赞助站点各选一个计费分组，跟踪同一型号在 23 期归档中的表现。12 月 23 日，智流 FluxLane 和 CheapAI 的可用率都是 100%。智流当天有 48 个样本，当月已有 23 天实测。CheapAI 当天有 14 个样本，当月有 17 天实测。
+**统计截至 12 月 23 日。** 本期从与 Folkbench 有商业合作的三家中转站各选一个计费分组，跟踪同一型号在 23 期归档中的表现。12 月 23 日，智流 FluxLane 和 CheapAI 的可用率都是 100%。智流当天有 48 个样本，当月已有 23 天实测。CheapAI 当天有 14 个样本，当月有 17 天实测。
 
 ![Claude Opus 5.5 各分组 24 小时可用率。Modelflare、智流 FluxLane 各有 23 期实测，CheapAI 有 17 期，12 月 17 至 22 日缺测。](assets/claude-opus-availability.svg)
 

@@ -4,28 +4,9 @@
 
 For **Claude Code**, start with [23 daily snapshots of Claude Opus 5.5 availability](README.zh-CN.md#report-2026-12) (in Chinese). Two routes reported 100% availability on the same day. One had 48 samples and the other had 14.
 
-For **Codex**, compare [GPT-6.3 Astra API prices by billing group](https://getcheapai.dev/en/#gpt-6-3-astra). In the code review example below, Modelflare and FluxLane differ by just ¥0.06 across 100 reviews. One extra retry could change which costs less.
+For **Codex**, compare [GPT-6.3 Astra API prices by billing group](https://getcheapai.dev/en/#gpt-6-3-astra). In the code review example below, the two routes differ by just ¥0.06 across 100 reviews. One extra retry could change which costs less.
 
 Once you have two candidates, give each the same bug you’ve already fixed. Start from the same revision, use code you can share and remove secrets and customer data. If both patches pass the tests, compare the time to completion, how often you had to intervene and the total cost.
-
-<a id="sponsors"></a>
-
-**Sponsors** · These providers help fund Folkbench’s daily tests and operations. They supply the offers below. Check each provider’s site for current terms. Some links may earn a commission.
-
-<table>
-<tr>
-<td width="164" align="center"><a href="https://folkbench.com/go/modelflare?source=readme_en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/modelflare-dark.png"><img src="assets/sponsors/modelflare-light.png" width="140" alt="Modelflare"></picture></a></td>
-<td><a href="https://folkbench.com/go/modelflare?source=readme_en"><b>Modelflare</b></a><br>Access 80+ models, including GPT, Claude, Gemini and Grok. A single US$20 top-up unlocks the 0.015× GPT group, and US$50 unlocks the 0.1× Claude group. <a href="https://folkbench.com/go/modelflare?source=readme_en">Sign up for US$0.25 in trial credit</a>.</td>
-</tr>
-<tr>
-<td width="164" align="center"><a href="https://folkbench.com/go/fluxlane?source=readme_en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/fluxlane-dark.png"><img src="assets/sponsors/fluxlane-light.png" width="140" alt="FluxLane"></picture></a></td>
-<td><a href="https://folkbench.com/go/fluxlane?source=readme_en"><b>FluxLane</b></a><br>Set routing policies and switch to a backup route on failure. Contracts, bank transfers and invoices are available for companies and universities in China. Selected rates start at 0.1×. New users can claim US$2 in trial credit.</td>
-</tr>
-<tr>
-<td width="164" align="center"><a href="https://folkbench.com/go/cheapai?source=readme_en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/cheapai-dark.png"><img src="assets/sponsors/cheapai-light.png" width="140" alt="CheapAI"></picture></a></td>
-<td><a href="https://folkbench.com/go/cheapai?source=readme_en"><b>CheapAI</b></a><br>Top up from CNY 20. Pricing adjusts with available capacity, with GPT rates as low as 0.06×.</td>
-</tr>
-</table>
 
 ---
 
@@ -42,45 +23,38 @@ Six things to check during a trial.
 
 [![Get Cheap AI · API relay availability, latency and prices](assets/ai-api-relay-benchmark.png)](https://getcheapai.dev/en/)
 
-[Apply for a listing or sponsorship](https://folkbench.com/en/vendor-join?utm_source=github&utm_medium=readme&utm_campaign=ai-api-price-calculator&utm_content=en-sponsors) · [Trial worksheet (Chinese)](README.zh-CN.md#worksheet) · [Download the offline calculator (ZIP)](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip) · [简体中文](README.md)
+[Trial worksheet (Chinese)](README.zh-CN.md#worksheet) · [Download the offline calculator (ZIP)](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip) · [简体中文](README.md)
+
+[Modelflare](https://folkbench.com/go/modelflare?source=readme_en) (affiliate link, Folkbench may earn a commission)
 
 ## Monthly relay reports
 
 - [December 2026 · Claude Opus 5.5 availability and prices across three routes, through December 23 (Chinese)](README.zh-CN.md#report-2026-12)
 
-## Recommended
+## API cost examples
 
-These three [sponsors](#sponsors) suit different workloads. Billing group names and rates come from the [December 23, 2026 Folkbench archive](https://folkbench.com/data/v1/daily/2026-12-23.json) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Price pairs show input first and output second, in CNY per million tokens. Check group eligibility, context limits and current rates before budgeting.
+Billing groups and rates come from the [December 23, 2026 Folkbench archive](https://folkbench.com/data/v1/daily/2026-12-23.json) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rates are in CNY per million tokens. Estimates exclude cache discounts and retries.
 
-### [Modelflare](https://folkbench.com/go/modelflare?source=readme_en)
+### 100 code reviews with GPT-6.3 Astra
 
-If you keep returning to the same codebase in Codex, check Modelflare’s cache policy. Select OpenAI Price Priority, Stable and Premium groups guarantee daily cache hit rates of 65%, 75% and 85% respectively. Modelflare automatically credits eligible shortfalls and shows the adjustment in the usage dashboard.
+At 100,000 input and 20,000 output tokens per review, 100 reviews use 10 million input and 2 million output tokens.
 
-GPT-6.3 Astra on `openai-first-topup` costs ¥0.7968 / ¥3.984. For 100 code reviews at 100,000 input and 20,000 output tokens each, that comes to **¥15.94** before cache discounts or retries. Check which cache terms apply to the promotional group before topping up.
+| Billing group | Input rate | Output rate | Cost of 100 reviews |
+| --- | ---: | ---: | ---: |
+| `openai-first-topup` | ¥0.7968 | ¥3.984 | ¥15.94 |
+| `GPT-PLUS｜优选线路` | ¥0.80 | ¥4.00 | ¥16.00 |
 
-For Claude Opus 5.5, `claude-first-topup` lists ¥2.656 / ¥13.28. All 23 daily snapshots through December 23 included this route, with 118–200 samples per window and availability between **97.00% and 98.95%**.
+The difference is about ¥0.06. A single extra review costs about ¥0.16, enough to erase the savings.
 
-### [FluxLane](https://folkbench.com/go/fluxlane?source=readme_en)
+### 10,000 records with DeepSeek V4.1 Flash
 
-FluxLane suits teams that need one gateway for GPT, Claude, Gemini, DeepSeek and GLM. It offers model capability reports and automatic failover. Try the backup route with a batch of non-sensitive tasks before using it in production.
+[DeepSeek V4.1 Flash](https://getcheapai.dev/en/#deepseek-v4-1-flash) on `国产模型-全网最低` lists ¥0.10 for input and ¥0.40 for output. At 1,000 input and 100 output tokens per record, processing 10,000 records costs about **¥1.40**.
 
-GPT-6.3 Astra on `GPT-PLUS｜优选线路` costs ¥0.80 / ¥4.00. The same 100 reviews come to **¥16.00**, about ¥0.06 more than Modelflare. One extra full review at ¥0.16 would cost more than the difference across all 100 reviews.
-
-Claude Opus 5.5 on `Claude-Max｜满血旗舰` costs ¥4.80 / ¥24.00. This route reached 100% availability in 15 of the 23 daily windows. All 48 samples in the December 23 window were successful.
-
-### [CheapAI](https://folkbench.com/go/cheapai?source=readme_en)
-
-For classification or field extraction, try CheapAI with a small set of records you’ve already labeled. Check the cost per correct result and confirm the current multiplier before starting the full batch.
-
-[DeepSeek V4.1 Flash](https://getcheapai.dev/en/#deepseek-v4-1-flash) on `国产模型-全网最低` lists ¥0.10 / ¥0.40. At 1,000 input and 100 output tokens per record, processing 10,000 records costs about **¥1.40** before cache discounts or retries.
-
-Claude Opus 5.5 on `claude-kiro-特惠` lists ¥0.80 / ¥4.00. All 14 samples on December 23 were successful. The preceding six snapshots had no measurements for this group. Try it during your scheduled batch window before committing to recurring jobs.
-
-## Neutral
+## Other factors to consider
 
 ### Newly listed model versions
 
-The December 23 archive lists Claude Opus 5.6 prices for Modelflare and CheapAI. Neither had measurements for that model in this snapshot. You can test client compatibility now, but base a migration on what you observe with 5.6 itself.
+The December 23 archive lists prices for two Claude Opus 5.6 routes without measurements for either one. You can test client compatibility now, but base a migration on what you observe with 5.6 itself.
 
 ### Monthly coding plans
 
