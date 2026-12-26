@@ -25,8 +25,6 @@ Six things to check during a trial.
 
 [Trial worksheet (Chinese)](README.zh-CN.md#worksheet) · [Download the offline calculator (ZIP)](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip) · [简体中文](README.md)
 
-[Modelflare](https://folkbench.com/go/modelflare?source=readme_en) (affiliate link, Folkbench may earn a commission)
-
 ## Monthly relay reports
 
 - [December 2026 · Claude Opus 5.5 availability and prices across three routes, through December 23 (Chinese)](README.zh-CN.md#report-2026-12)
@@ -37,7 +35,7 @@ Billing groups and rates come from the [December 23, 2026 Folkbench archive](htt
 
 ### 100 code reviews with GPT-6.3 Astra
 
-At 100,000 input and 20,000 output tokens per review, 100 reviews use 10 million input and 2 million output tokens.
+At 100,000 input and 20,000 output tokens per review, 100 reviews use 10 million input and 2 million output tokens. For [Modelflare](https://folkbench.com/en/services/modelflare)’s `openai-first-topup` group, the December 23 rates put the cost at `10 × 0.7968 + 2 × 3.984 = 15.936` CNY.
 
 | Billing group | Input rate | Output rate | Cost of 100 reviews |
 | --- | ---: | ---: | ---: |

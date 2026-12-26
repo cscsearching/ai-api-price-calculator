@@ -25,8 +25,6 @@
 
 [测评记录表](README.zh-CN.md#worksheet) · [下载离线计算器（ZIP）](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip) · [English](README.en.md)
 
-[Modelflare](https://folkbench.com/go/modelflare?source=readme)（推广链接，Folkbench 可能获得佣金）
-
 ## 中转站月度报告
 
 - [2026 年 12 月中转站报告 · Claude Opus 5.5 三条线路的可用率与价格（截至 12 月 23 日）](README.zh-CN.md#report-2026-12)
@@ -37,7 +35,7 @@
 
 ### 用 GPT-6.3 Astra 做 100 次代码审查
 
-每次输入 10 万、输出 2 万个 token，100 次合计输入 1,000 万、输出 200 万个 token。
+每次输入 10 万、输出 2 万个 token，100 次合计输入 1,000 万、输出 200 万个 token。以 [Modelflare](https://folkbench.com/services/modelflare) 的 `openai-first-topup` 分组为例，按当日报价算下来是 `10 × 0.7968 + 2 × 3.984 = 15.936` 元。
 
 | 计费分组 | 输入单价 | 输出单价 | 100 次估价 |
 | --- | ---: | ---: | ---: |
