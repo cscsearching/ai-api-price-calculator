@@ -65,7 +65,7 @@ const TokenCosts = (() => {
   }
 
   function csv(result) {
-    const rows = ['quote,days,requests,per_request_usd,per_day_usd,uncached_input_usd,cached_input_usd,output_usd,total_usd']
+    const rows = ['quote,days,total_requests,per_request_usd,per_day_usd,uncached_input_usd,cached_input_usd,output_usd,total_usd']
     for (const id of ['a', 'b']) {
       const { perCall, perDay, parts, total } = result[id]
       const costs = [perCall, perDay, parts.input, parts.cached, parts.output, total]
