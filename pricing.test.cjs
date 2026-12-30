@@ -12,7 +12,8 @@ test('the README example counts cached tokens once and exports exact totals', ()
   const result = estimate(sample)
   assert.equal(result.best, 'B')
   assert.equal(dollars(result.savings), '67.5')
-  assert.deepEqual(csv(result).split('\r\n').slice(1, 3), [
+  assert.deepEqual(csv(result).split('\r\n').slice(0, 3), [
+    'quote,days,total_requests,per_request_usd,per_day_usd,uncached_input_usd,cached_input_usd,output_usd,total_usd',
     'A,30,30000,0.014,14,75,45,300,420',
     'B,30,30000,0.01175,11.75,90,22.5,240,352.5',
   ])
