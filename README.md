@@ -1,5 +1,9 @@
 # AI API 中转站推荐与评测｜Claude Code、Codex 选站与比价
 
+**[下载离线费用计算器（ZIP）](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip)** · [测评记录表](README.zh-CN.md#worksheet) · [English](README.en.md)
+
+解压后用浏览器打开 [index.html](index.html)，点 **试算 100 次代码审查**，把报价 A 的计费重试次数从 `0` 改成 `1`，看看哪条线路还在 16 元预算内。无需安装或填写 API 密钥，用量和报价只在本机计算。
+
 ## 写在前面的话
 
 **Claude Code 中转站哪家稳定？** 先看 [Claude Opus 5.5 的 23 期可用率实测](README.zh-CN.md#report-2026-12)。12 月 23 日，两条线路的可用率都是 100%，一条有 48 个样本，另一条只有 14 个。
@@ -23,8 +27,6 @@
 
 [![Get Cheap AI · AI 中转站测评与 API 价格](assets/ai-api-relay-benchmark.png)](https://getcheapai.dev/)
 
-[测评记录表](README.zh-CN.md#worksheet) · [下载离线计算器（ZIP）](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip) · [English](README.en.md)
-
 ## 中转站月度报告
 
 - [2026 年 12 月中转站报告 · Claude Opus 5.5 三条线路的可用率与价格（截至 12 月 23 日）](README.zh-CN.md#report-2026-12)
@@ -42,7 +44,21 @@
 | `openai-first-topup` | ¥0.7968 | ¥3.984 | ¥15.94 |
 | `GPT-PLUS｜优选线路` | ¥0.80 | ¥4.00 | ¥16.00 |
 
-两组只差约 6 分钱。多跑一次完整审查就要约 16 分钱，足以抵消这笔差价。
+两组只差 ¥0.064。如果 A 多跑一次完整审查并计费，费用就从 ¥15.936 升到 **¥16.09536**，比 B 多 ¥0.09536。计算器里的审查示例沿用这两组归档报价，缓存读取按普通输入价填写。
+
+<details>
+<summary>怎样用自己的报价试算，如何读懂 CSV</summary>
+
+1. 输入每次请求的平均用量，缓存命中量已包含在输入总量里。每天请求次数只填原始请求，重试另填。
+2. 两组报价统一选美元或人民币，单价按每百万 Token 填写。切换币种会清空预算，保留单价数字，不做汇率换算。
+3. 分别填写两条线路在**整个周期**额外计费的重试次数。每次重试按完整请求的相同用量计费。结果会提示较便宜的一方再重试多少次会持平或反超，另一方的次数保持不变。
+4. 期间预算可以留空。填写后，每条线路都按同一笔预算独立试算。可付请求数包含重试，按预算除以未舍入的单次费用向下取整。单次费用为零时不推算次数。估算不含缓存写入、阶梯价、固定费和税费。
+
+CSV 中的 `requests_per_day` 是每天原始请求数，`billed_retries` 是周期内的计费重试数。原 `requests` 列改为 `total_requests`，等于每天原始请求数 × 天数 + 计费重试数。原 `per_day_usd` 改为 `base_per_day_usd`，表示不含重试的日费。
+
+金额列按所选币种以 `_usd` 或 `_cny` 结尾，保留完整精度。重试费已经计入分项和合计。预算余额为负表示超支。输入有误时，页面会清空估算并暂停导出。
+
+</details>
 
 ### 用 DeepSeek V4.1 Flash 处理 1 万条记录
 

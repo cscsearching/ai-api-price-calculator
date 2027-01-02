@@ -1,5 +1,9 @@
 # AI API relay benchmarks and pricing for Claude Code and Codex
 
+**[Download the offline calculator (ZIP)](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip)** · [Trial worksheet (Chinese)](README.zh-CN.md#worksheet) · [简体中文](README.md)
+
+Extract the ZIP and open [index.html](index.html) in a browser. Select **Try 100 code reviews** and change A’s billed retries from `0` to `1`. Which quote still fits a ¥16 budget? All calculations run locally. No installation or API key required.
+
 ## Before you choose a relay
 
 For **Claude Code**, start with [23 daily snapshots of Claude Opus 5.5 availability](README.zh-CN.md#report-2026-12) (in Chinese). Two routes reported 100% availability on the same day. One had 48 samples and the other had 14.
@@ -23,8 +27,6 @@ Six things to check during a trial.
 
 [![Get Cheap AI · API relay availability, latency and prices](assets/ai-api-relay-benchmark.png)](https://getcheapai.dev/en/)
 
-[Trial worksheet (Chinese)](README.zh-CN.md#worksheet) · [Download the offline calculator (ZIP)](https://github.com/cscsearching/ai-api-price-calculator/archive/refs/heads/main.zip) · [简体中文](README.md)
-
 ## Monthly relay reports
 
 - [December 2026 · Claude Opus 5.5 availability and prices across three routes, through December 23 (Chinese)](README.zh-CN.md#report-2026-12)
@@ -42,7 +44,21 @@ At 100,000 input and 20,000 output tokens per review, 100 reviews use 10 million
 | `openai-first-topup` | ¥0.7968 | ¥3.984 | ¥15.94 |
 | `GPT-PLUS｜优选线路` | ¥0.80 | ¥4.00 | ¥16.00 |
 
-The difference is about ¥0.06. A single extra review costs about ¥0.16, enough to erase the savings.
+The difference is ¥0.064. One more full-price review takes A from ¥15.936 to **¥16.09536**, making B cheaper by ¥0.09536. The calculator uses these archived rates for the review example and prices cache reads at the regular input rate.
+
+<details>
+<summary>Compare your own quotes and read the CSV</summary>
+
+1. Enter average tokens per request. Include cache hits in the input total. Daily requests count original calls only.
+2. Enter both quotes per million tokens in the same currency, USD or CNY. Switching currency clears the budget and leaves the rate numbers unchanged. No exchange rates are applied.
+3. Enter the extra billed retries for each quote over the **entire period**. Each retry uses the same tokens as one original request. The result shows how many more billed retries would erase the cheaper quote’s savings if the other quote stays unchanged.
+4. Optionally enter a budget for the period. Each quote gets the full budget for comparison. The number of calls it covers includes retries and rounds down to whole calls at the exact per-request price. A zero price leaves this count undefined. Estimates exclude cache writes, tiered rates, fixed fees and taxes.
+
+In the CSV, `requests_per_day` counts original calls per day and `billed_retries` counts extra calls over the period. The old `requests` column is now `total_requests`, equal to daily requests × days + billed retries. The old `per_day_usd` column is now `base_per_day_usd` to indicate the daily cost before retries.
+
+Amounts retain full precision and use the suffix `_usd` or `_cny`. Token costs and totals already include retries. A negative budget balance indicates an overrun. Invalid inputs clear the estimate and disable export.
+
+</details>
 
 ### 10,000 records with DeepSeek V4.1 Flash
 

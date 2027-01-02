@@ -26,28 +26,44 @@
   <main>
     <noscript>Enable JavaScript to calculate costs. 请启用 JavaScript 以计算费用。</noscript>
     <form id="inputs" novalidate autocomplete="off">
+      <a class="quick-result" href="#results">
+        <strong id="quick-total">—</strong>
+        <span><span data-zh="查看明细">Details</span> ↓</span>
+      </a>
       <section class="panel">
         <div class="heading">
-          <h2 data-zh="用量">Usage</h2>
-          <button type="reset" class="link" data-zh="恢复示例">Reset example</button>
+          <h2 data-zh="用量与预算">Usage &amp; budget</h2>
+          <div class="actions">
+            <button type="button" id="review" data-zh="试算 100 次代码审查">Try 100 code reviews</button>
+            <button type="reset" class="link" data-zh="恢复默认">Reset</button>
+          </div>
         </div>
-        <p data-zh="每次请求的平均用量。输入总量包含缓存命中的部分。">Average per request. Input includes tokens read from cache.</p>
+        <p data-zh="填写单次平均用量，输入总量包含缓存命中量。">Average per request. Input includes tokens read from cache.</p>
         <div class="tokens">
           <label><span data-zh="输入总量">Input tokens</span><input name="input" inputmode="numeric" value="4000"></label>
           <label><span data-zh="其中缓存命中">Cached input</span><input name="cached" inputmode="numeric" value="3000"></label>
           <label><span data-zh="输出量">Output tokens</span><input name="output" inputmode="numeric" value="1000"></label>
         </div>
         <div class="volume">
-          <label><span data-zh="每天请求次数">Requests per day</span><input name="requests" inputmode="numeric" value="1000"></label>
-          <label><span data-zh="天数（1 至 365）">Days (1–365)</span><input name="days" inputmode="numeric" value="30"></label>
+          <label><span data-zh="每天请求次数">Daily requests</span><input name="requests" inputmode="numeric" value="1000"></label>
+          <label><span data-zh="天数 (1–365)">Days (1–365)</span><input name="days" inputmode="numeric" value="30"></label>
+          <label><span data-zh="总预算（选填）">Budget (optional)</span>
+            <span class="money-field"><span id="budget-sign" aria-hidden="true">$</span><input name="budget" inputmode="decimal" value="400"></span>
+          </label>
         </div>
       </section>
       <section class="panel">
         <div class="heading">
           <h2 data-zh="两组报价">Compare rates</h2>
-          <span class="unit" data-zh="美元 / 百万 Token">USD / 1M tokens</span>
+          <label class="unit"><span data-zh="报价币种">Currency</span>
+            <select id="currency" name="currency">
+              <option value="USD">USD ($)</option>
+              <option value="CNY">CNY (¥)</option>
+            </select>
+          </label>
         </div>
-        <p data-zh="示例单价可替换为实际报价。没有缓存命中时，将命中量填为 0。">Replace the example prices with your quotes. No cache hits? Set cached input to 0.</p>
+        <p data-zh="按每百万 Token 填写单价。切换币种会清空预算，单价不换算。">Rates per 1M tokens. Changing currency clears the budget without converting rates.</p>
+        <p id="review-note" hidden data-zh="示例取自 2026-12-23 归档，未计缓存折扣。">Dec 23, 2026 example rates with no cache discount.</p>
         <table class="rates">
           <thead>
             <tr><td></td><th id="qa" scope="col" data-zh="报价 A">Quote A</th><th id="qb" scope="col" data-zh="报价 B">Quote B</th></tr>
@@ -63,16 +79,22 @@
               <td><input aria-labelledby="qa ro" name="a_output" inputmode="decimal" value="10.00"></td>
               <td><input aria-labelledby="qb ro" name="b_output" inputmode="decimal" value="8.00"></td></tr>
           </tbody>
+          <tbody class="parts">
+            <tr><th id="rr" scope="row" data-zh="计费重试次数">Billed retries</th>
+              <td><input aria-labelledby="qa rr" name="a_retries" inputmode="numeric" value="0"></td>
+              <td><input aria-labelledby="qb rr" name="b_retries" inputmode="numeric" value="0"></td></tr>
+          </tbody>
         </table>
+        <p class="retry-note" data-zh="填写整个周期的付费重试总次数，每次用量相同。">Enter extra billed retries for the full period. Each uses the same tokens as one original request.</p>
       </section>
       <p id="error" role="alert" hidden></p>
     </form>
 
-    <div class="report">
+    <div class="report" id="results" tabindex="-1">
       <section class="summary">
         <div class="heading">
           <h2 id="period" data-zh="预估费用">Estimated cost</h2>
-          <span class="currency">USD</span>
+          <span class="currency" id="report-currency">USD</span>
         </div>
         <div aria-live="polite" aria-atomic="true">
           <strong id="estimate">—</strong>
@@ -87,6 +109,12 @@
           <span data-zh="缓存读取">Cache read</span>
           <span data-zh="输出">Output</span>
         </div>
+        <div class="insight" id="insight" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>
+          </svg>
+          <span id="retry-limit" aria-live="polite"></span>
+        </div>
       </section>
       <section class="panel details">
         <div class="heading">
@@ -97,14 +125,22 @@
           <thead><tr><td id="calls"></td><th scope="col" data-zh="报价 A">Quote A</th><th scope="col" data-zh="报价 B">Quote B</th></tr></thead>
           <tbody>
             <tr data-cost="perCall"><th scope="row" data-zh="每次请求">Per request</th><td></td><td></td></tr>
-            <tr data-cost="perDay"><th scope="row" data-zh="每天">Per day</th><td></td><td></td></tr>
+            <tr data-cost="perDay"><th scope="row" data-zh="每天（不含重试）">Daily excl. retries</th><td></td><td></td></tr>
+            <tr data-cost="totalRequests"><th scope="row" data-zh="计费请求总数">Total billed calls</th><td></td><td></td></tr>
           </tbody>
           <tbody class="parts">
             <tr data-cost="input"><th scope="row" data-zh="未缓存输入">Uncached input</th><td></td><td></td></tr>
             <tr data-cost="cached"><th scope="row" data-zh="缓存读取">Cache read</th><td></td><td></td></tr>
             <tr data-cost="output"><th scope="row" data-zh="输出">Output</th><td></td><td></td></tr>
           </tbody>
-          <tfoot><tr data-cost="total"><th scope="row" data-zh="期间合计">Period total</th><td></td><td></td></tr></tfoot>
+          <tbody class="parts">
+            <tr data-cost="total"><th scope="row" data-zh="期间合计">Period total</th><td></td><td></td></tr>
+            <tr data-cost="retryCost"><th scope="row" data-zh="其中重试费">Included retry cost</th><td></td><td></td></tr>
+          </tbody>
+          <tbody class="parts" id="budget-results" hidden>
+            <tr data-cost="affordable"><th scope="row" data-zh="预算可付请求数">Calls within budget</th><td></td><td></td></tr>
+            <tr data-cost="balance"><th scope="row" data-zh="预算余缺">Budget status</th><td></td><td></td></tr>
+          </tbody>
         </table>
       </section>
     </div>
